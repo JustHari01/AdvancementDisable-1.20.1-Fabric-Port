@@ -1,0 +1,26 @@
+{
+	"schemaVersion": 1,
+	"id": "${modId}",
+	"version": "${modVersion}",
+	"name": "${modName}",
+	"description": "${modDescription}",
+	"authors": [
+		"CozyPenguin (upstream mod author)",
+		"JustHari01 (1.20.1 port)"
+	],
+	"contact": {
+		"sources": "https://github.com/JustHari01/AdvancementDisable-1.20.1-Fabric-Port",
+		"issues": "https://github.com/JustHari01/AdvancementDisable-1.20.1-Fabric-Port/issues"
+	},
+	"license": "${modLicense}",
+	"icon": "assets/${modId}/icon.png",
+	"environment": "*",
+	"mixins": [
+		"${modId}.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.15.11",
+		"minecraft": "1.20.1",
+		"java": ">=17"
+	}
+}
