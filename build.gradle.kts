@@ -79,7 +79,7 @@ subprojects {
     }
 
     tasks.withType<Jar>().configureEach {
-        from("LICENSE") {
+        from(rootProject.file("LICENSE")) {
             rename { "${it}_${modName}" }
         }
     }
