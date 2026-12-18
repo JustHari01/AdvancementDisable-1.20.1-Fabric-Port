@@ -1,114 +1,28 @@
-import net.fabricmc.loom.api.LoomGradleExtensionAPI
-import java.text.SimpleDateFormat
-import java.util.*
+plugins { id("fabric-loom") version "1.10.5" }
 
-plugins {
-    alias(libs.plugins.architectury.loom) apply false
-    alias(libs.plugins.architectury.plugin)
-    alias(libs.plugins.shadow) apply false
+group = "com.carlschierig.advancementdisable"
+version = "1.0.1-port.2+1.20.1"
+base { archivesName.set("advancementdisable-fabric-unofficial") }
+repositories { mavenCentral() }
+dependencies {
+    minecraft("com.mojang:minecraft:1.20.1")
+    mappings(loom.officialMojangMappings())
+    modImplementation("net.fabricmc:fabric-loader:0.15.11")
+    implementation("com.electronwill.night-config:toml:3.8.0")
+    include("com.electronwill.night-config:toml:3.8.0")
+    include("com.electronwill.night-config:core:3.8.0")
 }
-
-val modArchiveName: String by project
-val modName: String by project
-val modId: String by project
-val modGroup: String by project
-val author: String by project
-val modVersion: String by project
-
-architectury {
-    minecraft = libs.versions.minecraft.get()
+sourceSets.main {
+    java.setSrcDirs(listOf("common/src/main/java"))
+    resources.setSrcDirs(listOf("common/src/main/resources", "common/src/commonAssets/resources", "fabric/src/main/resources"))
 }
-
-allprojects {
-    val libs = rootProject.libs
-    version = "${modVersion}+${libs.versions.minecraft.get()}"
-    group = modGroup
+tasks.processResources {
+    val values = mapOf("modId" to "advancementdisable", "modVersion" to project.version.toString(),
+        "modName" to "Advancement Disable (UNOFFICIAL)", "modLicense" to "LGPL-3.0-only",
+        "modDescription" to "Unofficial Fabric 1.20.1 backport of Advancement Disable.")
+    inputs.properties(values)
+    filesMatching("fabric.mod.json") { expand(values) }
 }
-
-subprojects {
-    val libs = rootProject.libs
-    apply(plugin = libs.plugins.architectury.loom.get().pluginId)
-    apply(plugin = libs.plugins.architectury.plugin.get().pluginId)
-    apply(plugin = "maven-publish")
-
-    val loom = project.extensions.getByName<LoomGradleExtensionAPI>("loom")
-
-    configure<BasePluginExtension> {
-        archivesName.set("${modArchiveName}-${project.name}")
-    }
-
-    repositories {
-        maven("https://maven.parchmentmc.org") {
-            name = "ParchmentMC"
-        }
-        exclusiveContent {
-            forRepository {
-                maven("https://api.modrinth.com/maven") {
-                    name = "Modrinth"
-                }
-            }
-            filter {
-                includeGroup("maven.modrinth")
-            }
-        }
-        maven("https://maven.terraformersmc.com/") {
-            name = "TerraformersMC"
-        }
-    }
-
-    dependencies {
-        "minecraft"(libs.minecraft)
-        "mappings"(loom.layered {
-            officialMojangMappings()
-            // TODO: enable parchment for 1.21
-            // parchment("org.parchmentmc.data:parchment-${libs.versions.minecraft.get()}:${libs.versions.parchment.get()}@zip")
-        })
-    }
-
-    configure<JavaPluginExtension> {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-
-        withSourcesJar()
-        withJavadocJar()
-    }
-
-    tasks.withType<JavaCompile>().configureEach {
-        options.encoding = "UTF-8"
-        options.release.set(17)
-    }
-
-    tasks.withType<Jar>().configureEach {
-        from(rootProject.file("LICENSE")) {
-            rename { "${it}_${modName}" }
-        }
-    }
-
-    tasks.named<Jar>("jar") {
-        manifest {
-            attributes(
-                mapOf(
-                    "Specification-Title" to modName,
-                    "Specification-Vendor" to author,
-                    "Specification-Version" to archiveVersion,
-                    "Implementation-Title" to modName,
-                    "Implementation-Vendor" to author,
-                    "Implementation-Version" to archiveVersion,
-                    "Implementation-Timestamp" to SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssZ").format(Date()),
-                    "Timestamp" to System.currentTimeMillis(),
-                    "Built-On-Java" to "${System.getProperty("java.vm.version")} (${System.getProperty("java.vm.vendor")})",
-                    "Built-On-Minecraft" to libs.versions.minecraft.get()
-                )
-            )
-        }
-    }
-
-    tasks.withType<ProcessResources> {
-        gradle.projectsEvaluated {
-            from(project(":common").extensions.getByType(SourceSetContainer::class).getByName("commonAssets").resources)
-        }
-        filesMatching(listOf("pack.mcmeta", "fabric.mod.json", "*.mixins.json")) {
-            expand(project.properties)
-        }
-    }
-}
+tasks.withType<JavaCompile>().configureEach { options.encoding = "UTF-8"; options.release.set(17) }
+java { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17; withSourcesJar() }
+tasks.jar { from("LICENSE", "COPYING") }

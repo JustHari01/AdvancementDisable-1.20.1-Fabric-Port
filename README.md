@@ -1,27 +1,15 @@
-# Advancement Disable — Fabric 1.20.1 Unofficial Backport
+# Advancement Disable (UNOFFICIAL)
 
-An unofficial Fabric backport of [Advancement Disable](https://github.com/cschierig/AdvancementDisable) for Minecraft 1.20.1. It removes advancements from namespaces listed in the configuration file. Matching remains exact, as in the upstream project.
-
-## Usage
-
-Start the game once to create `config/advancementdisable.toml`, then list the namespaces whose advancements should be removed:
+Fabric 1.20.1 backport of [Advancement Disable](https://github.com/cschierig/AdvancementDisable). It removes advancements in namespaces listed in `config/advancementdisable.toml` when the server loads data.
 
 ```toml
-disabledMods = [
-    "minecraft"
-]
+disabledMods = ["minecraft"]
 ```
 
-The filter runs when the server loads advancements. It removes every advancement whose namespace exactly matches an entry in `disabledMods`; it does not use regular expressions.
+Namespace matching is exact. Restart the server after changing the configuration. Requires Java 17 and Fabric Loader 0.15.11 or newer. The mod includes Night Config.
 
-## Dependencies
+## Source and license
 
-Bundles [night-config](https://github.com/TheElectronWill/night-config)
+The upstream project and its authors retain credit for the original implementation and icon. This unofficial port is distributed under LGPL-3.0-only. See [LICENSE](LICENSE). Source and issues are available at [the port repository](https://github.com/JustHari01/AdvancementDisable-1.20.1-Fabric-Port).
 
-## Attribution and license
-
-Based on the upstream [Advancement Disable](https://github.com/cschierig/AdvancementDisable) project. This backport's source is hosted at [JustHari01/AdvancementDisable-1.20.1-Fabric-Port](https://github.com/JustHari01/AdvancementDisable-1.20.1-Fabric-Port). It retains the upstream LGPL-3.0-only license; see [LICENSE](LICENSE). Upstream attribution and assets are retained from the source repository.
-
-This is an unofficial community backport and is not affiliated with or endorsed by the upstream project maintainer.
-
-AI assistance was used for the 1.20.1 compatibility port.
+AI assistance was used for compatibility work and documentation.

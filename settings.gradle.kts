@@ -1,18 +1,8 @@
 pluginManagement {
     repositories {
+        maven("https://maven.fabricmc.net/")
         gradlePluginPortal()
-        maven("https://maven.fabricmc.net/") {
-            name = "Fabric"
-        }
-        maven("https://maven.neoforged.net/releases") {
-            name = "Neoforge"
-        }
-        maven("https://maven.architectury.dev/") {
-            name = "Architectury"
-        }
+        mavenCentral()
     }
 }
-
-val modArchiveName: String by extra
-rootProject.name = modArchiveName
-include("common", "fabric")
+rootProject.name = "advancement-disable-fabric"
